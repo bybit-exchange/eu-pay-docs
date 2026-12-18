@@ -1,0 +1,21 @@
+src/pages/index.js
+  s_fda8feb74bc3ef::t_6bea431f91a481 3,6-7
+docusaurus.config.js
+  s_fda8feb74bc3ef::t_6bea431f91a481 13,23,82
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "becd102dbc106fa97a1992b36b5c972d5ba59312",
+  "prompts": {},
+  "sessions": {
+    "s_fda8feb74bc3ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2871f-c75e-7232-8447-ecd663690260",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "yu.xiao <yu.xiao@bybit.com>"
+    }
+  }
+}
