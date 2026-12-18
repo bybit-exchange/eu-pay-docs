@@ -1,6 +1,6 @@
 openapi: 3.0.0
 servers:
-  - url: https://api-testnet.bybit.com
+  - url: https://api-testnet.bybit.eu
     description: Testnet server
 info:
   description: |

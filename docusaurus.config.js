@@ -3,6 +3,7 @@
 
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
+const {GlobExcludeDefault} = require('@docusaurus/utils');
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -42,6 +43,12 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: require.resolve('./sidebars.js'),
+          // Retain Recurring Payments sources without publishing them on the EU site.
+          exclude: [
+            ...GlobExcludeDefault,
+            '**/recurring-payments/**',
+            '**/agreement-payment-api-lark-en.md',
+          ],
           // Please change this to your repo.
           // Remove this to remove the "edit this page" links.
           docLayoutComponent: "@theme/DocPage",

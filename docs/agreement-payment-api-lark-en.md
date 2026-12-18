@@ -2961,7 +2961,7 @@ The following example shows how to initiate a signed request using cURL (using a
 #!/bin/bash
 
 # Configuration parameters
-API_HOST="https://api.bybit.com"
+API_HOST="https://api.bybit.eu"
 API_PATH="/v5/pay/agreement/deduction"
 MERCHANT_PRIVATE_KEY="./merchant_private_key.pem"
 ACCESS_TOKEN="your_access_token"
@@ -3507,8 +3507,8 @@ Agreement type (agreementType) defines the deduction mode of agreement payment, 
 
 | Environment | Domain | Description |
 | --- | --- | --- |
-| Sandbox | api-testnet.bybit.com | Test environment, no real transactions |
-| Production | api.bybit.com | Production environment, real transactions |
+| Sandbox | api-testnet.bybit.eu | Test environment, no real transactions |
+| Production | api.bybit.eu | Production environment, real transactions |
 
 #### Sandbox Environment Features
 
