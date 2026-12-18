@@ -6,12 +6,11 @@ sidebar_position: 0
 
 ## Business Scenarios
 
-Bybit Pay provides two main payment integration methods for merchants:
+Bybit Pay provides QR Payment integration for merchants:
 
 | Scenario | Description | Use Case |
 |:---------|:------------|:---------|
 | **[QR Payment](scan-payment/introduction)** | QR code based payment where users scan to pay | E-commerce checkout, retail POS, one-time payments |
-| **[Recurring Payments](recurring-payments/introduction)** | Pre-authorized automatic deduction payment | Subscriptions, ride-hailing, recurring payments, utility bills |
 
 ---
 
@@ -101,85 +100,12 @@ Merchant creates a zero-amount Auth order. The user scans the QR code and decide
 
 ---
 
-## Recurring Payments Flow
-
-User pre-authorizes merchant for automatic deductions without manual confirmation each time.
-
-### Sign Flow (One-time Setup)
-
-```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│   Merchant   │     │    Bybit     │     │   Bybit App  │     │     User     │
-│    Server    │     │   Platform   │     │              │     │              │
-└──────┬───────┘     └──────┬───────┘     └──────┬───────┘     └──────┬───────┘
-       │                    │                    │                    │
-       │ 1. Sign Request    │                    │                    │
-       │ ─────────────────→ │                    │                    │
-       │                    │                    │                    │
-       │ 2. Return Sign URL │                    │                    │
-       │ ←───────────────── │                    │                    │
-       │                    │                    │                    │
-       │     Display QR     │                    │    3. Scan QR      │
-       │ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─│─ ─ ─ ─ ─ ─ ─ ─ ─ →│← ─ ─ ─ ─ ─ ─ ─ ─  │
-       │                    │                    │                    │
-       │                    │                    │ 4. Identity Verify │
-       │                    │                    │ ←─────────────────→│
-       │                    │                    │                    │
-       │                    │                    │ 5. Confirm Sign    │
-       │                    │                    │ ←─────────────────→│
-       │                    │                    │                    │
-       │ 6. Sign Webhook    │                    │                    │
-       │   (agreement_no)   │                    │                    │
-       │ ←───────────────── │                    │                    │
-       │                    │                    │                    │
-       ▼                    ▼                    ▼                    ▼
-```
-
-### Deduction Flow (Automatic Payment)
-
-```
-┌──────────────┐     ┌──────────────┐     ┌──────────────┐
-│   Merchant   │     │    Bybit     │     │     User     │
-│    Server    │     │   Platform   │     │   (Passive)  │
-└──────┬───────┘     └──────┬───────┘     └──────┬───────┘
-       │                    │                    │
-       │ 1. Deduction       │                    │
-       │   (agreement_no)   │                    │
-       │ ─────────────────→ │                    │
-       │                    │                    │
-       │                    │  2. Verify:        │
-       │                    │  - Agreement valid │
-       │                    │  - Limit check     │
-       │                    │  - Risk check      │
-       │                    │  - Balance check   │
-       │                    │                    │
-       │                    │ 3. Auto Deduct     │
-       │                    │ ──────────────────→│
-       │                    │                    │
-       │ 4. Result + Webhook│                    │
-       │ ←───────────────── │                    │
-       │                    │                    │
-       │                    │ 5. Notification    │
-       │                    │ ──────────────────→│
-       │                    │                    │
-       ▼                    ▼                    ▼
-```
-
-**Key Features:**
-- Pre-authorized automatic payments
-- No user confirmation required per transaction
-- Single and period limit controls
-- Support for subscriptions, ride-hailing, utilities
-- Agreement lifecycle management (sign, suspend, resume, unsign)
-
----
-
 ## Base URL
 
 | Environment | Base URL |
 |:------------|:---------|
-| Testnet (Sandbox) | `https://api-testnet.bybit.com` |
-| Mainnet (Production) | `https://api.bybit.com` |
+| Testnet (Sandbox) | `https://api-testnet.bybit.eu` |
+| Mainnet (Production) | `https://api.bybit.eu` |
 
 ---
 
@@ -205,7 +131,4 @@ User pre-authorizes merchant for automatic deductions without manual confirmatio
 
 ## Getting Started
 
-Choose the integration method based on your business needs:
-
-- **For one-time payments**: Start with [QR Payment Integration](scan-payment/introduction)
-- **For recurring/automatic payments**: Start with [Recurring Payments Integration](recurring-payments/introduction)
+Start with [QR Payment Integration](scan-payment/introduction).

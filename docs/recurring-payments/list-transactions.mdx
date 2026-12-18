@@ -75,7 +75,7 @@ The examples retain `recordType` for request compatibility. The current list imp
 
 ```
 GET /v5/pay/agreement/transaction/list?merchantId=M123456789&userId=U_123456789&agreementType=CYCLE&agreementNo=AGR202601070001&recordType=PAY&status=SUCCESS&pageNo=1&pageSize=20 HTTP/1.1
-Host: api.bybit.com
+Host: api.bybit.eu
 X-Request-Id: 550e8400-e29b-41d4-a716-446655440000
 X-Timestamp: 1736233200000
 X-Signature: {signature}
@@ -86,7 +86,7 @@ Authorization: Bearer {access_token}
 
 ```
 GET /v5/pay/agreement/transaction/list?merchantId=M123456789&userId=U_123456789&agreementType=CYCLE&agreementNo=AGR202601070001&recordType=PAY&startTime=2026-01-01T00:00:00Z&endTime=2026-01-31T23:59:59Z&pageNo=1&pageSize=50 HTTP/1.1
-Host: api.bybit.com
+Host: api.bybit.eu
 X-Request-Id: 550e8400-e29b-41d4-a716-446655440000
 X-Timestamp: 1736233200000
 X-Signature: {signature}
@@ -97,7 +97,7 @@ Authorization: Bearer {access_token}
 
 ```
 GET /v5/pay/agreement/transaction/list?merchantId=M123456789&userId=U_123456789&agreementType=CYCLE&agreementNo=AGR202601070001&recordType=REFUND&pageNo=1&pageSize=20 HTTP/1.1
-Host: api.bybit.com
+Host: api.bybit.eu
 X-Request-Id: 550e8400-e29b-41d4-a716-446655440000
 X-Timestamp: 1736233200000
 X-Signature: {signature}

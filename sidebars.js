@@ -81,66 +81,6 @@ const sidebars = {
     },
     {
       type: 'category',
-      label: 'Recurring Payments',
-      collapsed: false,
-      items: [
-        {
-          type: 'category',
-          label: 'Overview',
-          items: [
-            'recurring-payments/introduction',
-            'recurring-payments/specifications',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'APIs',
-          items: [
-            {
-              type: 'category',
-              label: 'Agreement',
-              items: [
-                'recurring-payments/sign-request',
-                'recurring-payments/unsign',
-                'recurring-payments/query-agreement',
-                'recurring-payments/list-agreements',
-              ]
-            },
-            {
-              type: 'category',
-              label: 'Transaction',
-              items: [
-                'recurring-payments/deduction',
-                'recurring-payments/pay-with-sign',
-                'recurring-payments/refund',
-                'recurring-payments/query-transaction',
-                'recurring-payments/list-transactions',
-              ]
-            },
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Webhooks',
-          items: [
-            'recurring-payments/webhooks/overview',
-            'recurring-payments/webhooks/agreement',
-            'recurring-payments/webhooks/transaction',
-          ]
-        },
-        {
-          type: 'category',
-          label: 'Reference',
-          items: [
-            'recurring-payments/signature',
-            'recurring-payments/error-codes',
-            'recurring-payments/appendix',
-          ]
-        },
-      ]
-    },
-    {
-      type: 'category',
       label: 'AI Skill',
       collapsed: false,
       items: [

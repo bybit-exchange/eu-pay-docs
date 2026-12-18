@@ -96,7 +96,7 @@ At least one of `tradeNo`, `outTradeNo`, `refundNo`, or `outRefundNo` must be pr
 
 ```
 GET /v5/pay/agreement/transaction/query?merchantId=M123456789&userId=U_123456789&agreementType=CYCLE&recordType=PAY&tradeNo=PAY202601070001 HTTP/1.1
-Host: api.bybit.com
+Host: api.bybit.eu
 X-Request-Id: 550e8400-e29b-41d4-a716-446655440000
 X-Timestamp: 1736233200000
 X-Signature: {signature}
@@ -107,7 +107,7 @@ Authorization: Bearer {access_token}
 
 ```
 GET /v5/pay/agreement/transaction/query?merchantId=M123456789&userId=U_123456789&agreementType=CYCLE&recordType=REFUND&refundNo=RF202601070001 HTTP/1.1
-Host: api.bybit.com
+Host: api.bybit.eu
 X-Request-Id: 550e8400-e29b-41d4-a716-446655440000
 X-Timestamp: 1736233200000
 X-Signature: {signature}

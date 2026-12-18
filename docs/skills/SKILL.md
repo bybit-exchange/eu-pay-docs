@@ -6,7 +6,7 @@ sidebar_position: 0
 
 # Bybit Pay — AI Integration Skill
 
-> Single-file reference for AI-assisted merchant integration of Bybit Pay QR Payment and Recurring Payments (Auto-Deduction) APIs.
+> Single-file reference for AI-assisted merchant integration of Bybit Pay QR Payment APIs.
 
 ---
 
@@ -15,17 +15,16 @@ sidebar_position: 0
 | Product | Use Case | Key Flow |
 |:--------|:---------|:---------|
 | **QR Payment** | One-time scan-to-pay | Create order → Display QR → Webhook notify |
-| **Recurring Payments** | Auto-deduction (utilities, subscriptions, ride-hailing) | Sign agreement → Deduct → Webhook notify |
 
 Base URL:
-- Mainnet: `https://api.bybit.com` or `https://api.bytick.com`
-- Testnet: `https://api-testnet.bybit.com`
+- Mainnet: `https://api.bybit.eu`
+- Testnet: `https://api-testnet.bybit.eu`
 
 ---
 
-## Authentication (Both Products)
+## Authentication
 
-Both QR Payment and Recurring Payments use identical Bybit standard API authentication.
+QR Payment uses Bybit standard API authentication.
 
 ### Required Headers
 
@@ -82,7 +81,7 @@ plain = "1736233200000<api_key>5000{"merchant_id":"M123456789",...}"
 }
 ```
 
-`retCode=100000` (QR Payment) or `retCode=20000` (Recurring Payments) indicates success.
+`retCode=100000` indicates success.
 
 ---
 
@@ -105,63 +104,7 @@ plain = "1736233200000<api_key>5000{"merchant_id":"M123456789",...}"
 
 ---
 
-### Scenario 2: Subscription / Membership Auto-Renewal (Recurring — CYCLE)
-
-**When:** Monthly/yearly fixed-cycle deduction (video membership, cloud service, gym card).
-
-```
-1. POST /v5/pay/agreement/sign        → get qr_code / sign_url for user to authorize
-2. Display QR to user (user verifies with SMS/Face/Password)
-3. POST {notify_url}                  ← Bybit notifies SIGNED status (agreement_no returned)
-4. [Each billing cycle]
-   POST /v5/pay/agreement/deduction  → deduct using agreement_no
-5. POST {notify_url}                  ← Bybit notifies deduction result
-6. GET  /v5/pay/agreement/transaction/query → query if webhook not received
-7. POST /v5/pay/agreement/refund      → refund if needed (see [Refund API](recurring-payments/refund))
-8. POST /v5/pay/agreement/unsign      → terminate when user cancels (see [Unsign API](recurring-payments/unsign))
-```
-
-> **Step 1 sign key fields:** `agreement_type` · `merchant_user_id` · `external_agreement_no` (idempotency) · `scene_code` · `single_limit` · `notify_url`
-> Response returns `result.qr_code` / `result.sign_url` to show user, and `result.agreement_no`.
-> See full field reference: [Sign Request API](recurring-payments/sign-request)
-
-> **Step 4 deduction key fields:** `agreementNo` · `outTradeNo` (idempotency) · `amount.total` as a decimal string in the transaction currency, such as `"23.50"` for 23.50 USDT · `sceneCode` · `notifyUrl`
-> See the [scene code list](../recurring-payments/appendix.mdx#scene-code-list) for accepted values.
-> Verify agreement `status == SIGNED` via query API before deducting.
-> See full field reference: [Deduction API](recurring-payments/deduction)
-
----
-
-### Scenario 3: On-Demand Consumption (Recurring — NON_CYCLE)
-
-**When:** Irregular deductions triggered by actual usage (ride-hailing, parking, food delivery).
-
-```
-1. POST /v5/pay/agreement/sign        → user authorizes once (agreement_type: NON_CYCLE)
-2. User scans QR / opens sign_url; Bybit notifies SIGNED webhook → store agreement_no
-3. [Each consumption event]
-   POST /v5/pay/agreement/deduction  → deduct; include scene_info.device_ip & location
-4. POST {notify_url}                  ← async result notification
-```
-
-**Difference from CYCLE:** No fixed schedule; merchant initiates deduction whenever a transaction occurs.
-
----
-
-### Scenario 4: One-Time Pre-Authorization (Recurring — SINGLE)
-
-**When:** Hotel deposit, car rental deposit — one authorization, one deduction, auto-expires.
-
-```
-1. POST /v5/pay/agreement/sign        (agreement_type: SINGLE)
-2. User signs
-3. POST /v5/pay/agreement/deduction   → one deduction only
-   Agreement automatically becomes UNSIGNED after deduction
-```
-
----
-
-### Scenario 5: Merchant Payout to User
+### Scenario 2: Merchant Payout to User
 
 **When:** Merchant sends crypto to a Bybit user (rewards, cashback, refund to wallet).
 
@@ -174,7 +117,7 @@ plain = "1736233200000<api_key>5000{"merchant_id":"M123456789",...}"
 
 ---
 
-### Scenario 6: FX Conversion Before Payment
+### Scenario 3: FX Conversion Before Payment
 
 **When:** Merchant wants to quote exchange rate before creating an order in a different settlement currency.
 
@@ -198,20 +141,6 @@ plain = "1736233200000<api_key>5000{"merchant_id":"M123456789",...}"
 | POST | `/v5/bybitpay/fx/convert` | Get FX quote |
 | POST | `{webhookUrl}` (inbound) | Receive payment/refund result |
 | POST | `/v5/bybitpay/paystatus/mock` | Mock status in sandbox only |
-
-### Recurring Payments APIs
-
-| Method | Endpoint | Purpose |
-|:-------|:---------|:--------|
-| POST | `/v5/pay/agreement/sign` | Create sign request (get QR for user) |
-| POST | `/v5/pay/agreement/unsign` | Terminate agreement |
-| POST | `/v5/pay/agreement/deduction` | Execute deduction |
-| POST | `/v5/pay/agreement/pay-with-sign` | Sign + deduct in one step — use when user is present to authorize and pay immediately (NON_CYCLE / SINGLE) |
-| POST | `/v5/pay/agreement/refund` | Refund deduction |
-| GET | `/v5/pay/agreement/query` | Query single agreement (check SIGNED status) |
-| GET | `/v5/pay/agreement/list` | List agreements (paginated) |
-| GET | `/v5/pay/agreement/transaction/query` | Query single transaction/refund |
-| GET | `/v5/pay/agreement/transaction/list` | List transactions (paginated) |
 
 ---
 
@@ -240,49 +169,18 @@ def verify_qr_webhook(timestamp: str, signature: str, raw_body: str, bybit_publi
 
 **Critical:** Use the raw request body string — do NOT re-serialize the parsed JSON.
 
-#### Recurring Payments Webhook Verification
-
-Headers from Bybit: `X-Timestamp` (ms), `X-Signature`, `X-Nonce`, `X-Sign-Type: RSA2`
-
-```java
-// Verify incoming Recurring Payments webhook
-public boolean verifyRecurringWebhook(String timestamp, String nonce,
-                                       String signature, String rawBody,
-                                       PublicKey platformPublicKey) throws Exception {
-    // Timestamp must be within 5 minutes
-    if (Math.abs(System.currentTimeMillis() - Long.parseLong(timestamp)) > 5 * 60 * 1000) {
-        return false;
-    }
-    // Sign content = timestamp + nonce + rawBody
-    String content = timestamp + nonce + rawBody;
-    Signature sig = Signature.getInstance("SHA256withRSA");
-    sig.initVerify(platformPublicKey);
-    sig.update(content.getBytes("UTF-8"));
-    return sig.verify(Base64.getDecoder().decode(signature));
-}
-```
-
-**Webhook response:** Always return HTTP 200 with plain text body `success`. Bybit retries up to 5 times (15s → 30s → 1min → 5min → 30min).
-
-> **Platform public key:** Download from Bybit Merchant Portal → API Management → Platform Public Key. Required for webhook signature verification.
-
 #### QR Payment Webhook Key Fields
 `status` (`PAY_SUCCESS` / `PAY_FAILED` / `REFUND_SUCCESS` / `TIMEOUT`) · `payId` (dedup + polling key) · `merchantTradeNo`
 See full structure: [Payment Notify](scan-payment/payment-notify)
-
-#### Recurring Payments Webhook Key Fields
-`notifyId` (dedup) · `notifyType` (`AGREEMENT_STATUS` / `TRANSACTION_RESULT` / `AGREEMENT_TIMEOUT` / `ORDER_TIMEOUT`) · `data.eventType` (`SIGNED` / `PAY` / `REFUND`) · `data.status` (result)
-Route by `notifyType` → then `data.eventType` → then read `data.status`.
-See full structure: [Webhooks Overview](recurring-payments/webhooks/overview)
 
 ---
 
 ### 2. Order Result Query — Webhook vs Polling
 
 **Primary strategy: Webhook (push)**
-- Register `webhookUrl` (QR Payment) or `notify_url` (Recurring Payments) when creating orders
+- Register `webhookUrl` when creating orders
 - Process results asynchronously; respond `success` immediately
-- Use `notifyId` / `payId` for deduplication
+- Use `payId` for deduplication
 
 **Fallback strategy: Active polling**
 
@@ -293,18 +191,11 @@ Max wait: up to order expiry (max 1 hour)
 Stop on: PAY_SUCCESS, PAY_FAILED, TIMEOUT, REFUND_SUCCESS
 
 GET /v5/bybitpay/pay_result?merchantId=...&paymentType=E_COMMERCE&payId={payId}
-
-# Recurring Payments polling (after PROCESSING status or request timeout)
-Recommended interval: every 3–5 seconds
-Max attempts: 10 times
-Stop on: SUCCESS, FAILED, TIMEOUT
-
-GET /v5/pay/agreement/transaction/query?merchant_id=...&trade_no={trade_no}
 ```
 
 **Decision logic:**
 ```
-On API call timeout (30s) → query once immediately → if PROCESSING → poll
+On API call timeout (30s) → query once immediately → poll until a final status
 On webhook not received within N seconds → trigger active poll
 ```
 
@@ -316,9 +207,6 @@ On webhook not received within N seconds → trigger active poll
 |:---------|:----------------|:---------|
 | QR Payment create | `merchantTradeNo` | Same `merchantTradeNo` returns same order |
 | QR Payment refund | `merchantRefundNo` | Same `merchantRefundNo` returns same refund |
-| Recurring sign | `external_agreement_no` | Same value returns existing sign request |
-| Recurring deduction | `out_trade_no` | Same `out_trade_no` returns first result |
-| Recurring refund | `out_refund_no` | Same `out_refund_no` returns first result |
 
 **Rules:**
 - Generate idempotency keys **before** sending the request; store them persistently
@@ -326,29 +214,11 @@ On webhook not received within N seconds → trigger active poll
 - After a request **times out**: query first — if already succeeded, do NOT retry with the same key
 - Never reuse order numbers across different orders
 
-```python
-# Safe retry pattern for deduction
-def safe_deduct(agreement_no, amount, existing_trade_no=None):
-    trade_no = existing_trade_no or generate_unique_trade_no()
-    try:
-        result = call_deduction_api(agreement_no, amount, trade_no)
-        if result.status == "PROCESSING":
-            return poll_until_final(trade_no)
-        return result
-    except TimeoutError:
-        # Query first before deciding to retry
-        existing = query_transaction(trade_no)
-        if existing:
-            return existing   # already submitted, do NOT create new
-        # Only retry with new trade_no if truly not found
-        return safe_deduct(agreement_no, amount, generate_unique_trade_no())
-```
-
 ---
 
 ### 4. Risk & Security — Device and IP Information
 
-Provide risk context in every payment/deduction request. This helps pass Bybit's risk control and reduces false rejections.
+Provide risk context in every payment request. This helps pass Bybit's risk control and reduces false rejections.
 
 #### QR Payment — `env` (required) + `riskInfo` (recommended)
 
@@ -366,32 +236,9 @@ Provide risk context in every payment/deduction request. This helps pass Bybit's
 }
 ```
 
-#### Recurring Payments Deduction — `scene_info` + `risk_info` (recommended)
-
-```json
-{
-  "scene_info": {
-    "device_id": "device-fingerprint-abc123",
-    "device_ip": "203.0.113.50",
-    "location": {
-      "latitude": "39.9042",
-      "longitude": "116.4074",
-      "address": "Beijing, China"
-    }
-  },
-  "risk_info": {
-    "user_ip": "203.0.113.50",
-    "device_fingerprint": "fp_abc123xyz",
-    "user_agent": "Mozilla/5.0 ..."
-  }
-}
-```
-
 **Key rules:**
 - Always pass the **real end-user IP**, not your backend server IP
 - For mobile apps: use device model as `device` (e.g., `iPhone15,2`, `Pixel 8`)
-- For ride-hailing/parking: include GPS `location` in `scene_info`
-- If risk control rejects (`RISK_REJECT` / `139005001`): guide user to complete active payment with identity verification
 
 ---
 
@@ -412,38 +259,6 @@ Provide risk context in every payment/deduction request. This helps pass Bybit's
 | `500105` | Order not paid | Cannot refund unpaid order |
 | `500000` | Bybit internal error | Retry with exponential backoff |
 
-#### Recurring Payments Error Codes
-
-| Code | Meaning | Action |
-|:-----|:--------|:-------|
-| `20000` | Success | — |
-| `139001001` | Agreement not found | Check agreement number |
-| `139001002` | Agreement expired | Re-sign |
-| `139001003` | Agreement unsigned | Re-sign |
-| `139001012` | Sign URL expired | Re-call sign request API |
-| `139002002` | Quota exceeded | Notify user; wait for reset |
-| `139002003` | Insufficient balance | Notify user to top up |
-| `139002005` | Trade processing | Wait for the Webhook or query the existing order |
-| `139004005` | Exceeds single limit | Lower amount or adjust limit |
-| `139005001` | Risk rejected | Guide to active payment |
-| `139005002` | Invalid signature | Check sign algorithm |
-| `139005003` | Timestamp invalid | Must be within 5 minutes of server time |
-| `50000`–`50002` | System error | Query the order first if the outcome is unknown, then retry transient failures with exponential backoff |
-
-For orders or refunds in `PROCESSING`, wait for the Webhook or query using the original business identifier. See the [Recurring Payments error code reference](../recurring-payments/error-codes.mdx) for the full list.
-
----
-
-## Agreement Type Quick Reference
-
-| Type | Deduction Frequency | After First Deduction | Use Case |
-|:-----|:-------------------|:----------------------|:---------|
-| `CYCLE` | Periodic (fixed schedule) | Remains SIGNED | Subscriptions, monthly bills |
-| `NON_CYCLE` | Irregular (any time) | Remains SIGNED | Ride-hailing, parking, food delivery |
-| `SINGLE` | One-time only | Auto UNSIGNED | Deposits, one-time pre-auth |
-
-**Limit support:** CYCLE/NON_CYCLE support `single_limit` + `period_limits` (DAY/WEEK/MONTH/YEAR). SINGLE supports `single_limit` only.
-
 ---
 
 ## Order Status Reference
@@ -454,24 +269,6 @@ For orders or refunds in `PROCESSING`, wait for the Webhook or query using the o
 INIT → PAY_SUCCESS → REFUND_SUCCESS
      ↘ PAY_FAILED
      ↘ TIMEOUT
-```
-
-### Recurring Payments — Agreement Status
-
-```
-INIT → PENDING → SIGNED ⇄ SUSPENDED
-              ↘ FAILED
-              ↘ TIMEOUT
-SIGNED → UNSIGNED (final)
-SIGNED → EXPIRED (final)
-```
-
-### Recurring Payments — Transaction Status
-
-```
-PROCESSING → SUCCESS
-           → FAILED
-           → TIMEOUT
 ```
 
 ---
@@ -489,11 +286,3 @@ Configure your **server IP whitelist** in Bybit Merchant Portal → API Manageme
 - [ ] Host a public `webhookUrl` endpoint; verify Bybit's RSA signature
 - [ ] Store `merchantTradeNo` before calling API (idempotency)
 - [ ] Implement polling fallback using `GET /v5/bybitpay/pay_result`
-
-**Recurring Payments:**
-- [ ] Call `POST /v5/pay/agreement/sign`; display QR to user
-- [ ] Receive `SIGNED` webhook; store `agreement_no`
-- [ ] Verify webhook using `X-Timestamp + X-Nonce + rawBody` with platform RSA public key
-- [ ] Use unique `out_trade_no` per deduction; store before calling API
-- [ ] Handle `PROCESSING` status: wait for webhook, then poll `pay/query`
-- [ ] Implement unsign flow for user cancellation
