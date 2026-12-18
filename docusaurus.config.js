@@ -10,7 +10,7 @@ const config = {
   title: 'Bybit Pay API Documentation',
   tagline: '',
   url: 'https://bybit-exchange.github.io',
-  baseUrl: '/pay-docs/',
+  baseUrl: '/eu-pay-docs/',
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
   favicon: 'img/favicon.ico',
@@ -20,7 +20,7 @@ const config = {
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'bybit-exchange', // Usually your GitHub org/user name.
-  projectName: 'pay-docs', // Usually your repo name.
+  projectName: 'eu-pay-docs', // Usually your repo name.
   trailingSlash: false,
 
   // Even if you don't use internalization, you can use this field to set useful
@@ -79,7 +79,7 @@ const config = {
         contextualSearch: true,
         externalUrlRegex: 'external\\.com|domain\\.com',
         replaceSearchResultPathname: {
-          from: '/pay-docs/', // or as RegExp: /\/docs\//
+          from: '/eu-pay-docs/', // or as RegExp: /\/docs\//
           to: '/',
         },
         searchParameters: {},
