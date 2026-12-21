@@ -12,8 +12,8 @@ sidebar_position: 3
 |payId|**true**|string|Bybit pay ID|
 |status|**true**|string|Order status, [State Machine](../order-status)|
 |amount|**true**|string|Order amount|
-|currency|**true**|string|Order currency. Crypto scale: 8, examples: `9.00000001` USDT|
-|currencyType|**true**|string|Order Type (`fiat` or `crypto`)|
+|currency|**true**|string|Order currency: `EURC` or `USDC` only. Crypto scale: 8, example: `9.00000001` USDC|
+|currencyType|**true**|string|Currency type: `crypto` for `EURC` and `USDC`|
 |createTime|**true**|number|Order creation timestamp (second)|
 |paymentTime|**true**|number|Order payment timestamp (second)|
 |finishTime|**true**|number|Order completion timestamp (second)|

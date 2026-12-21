@@ -68,13 +68,13 @@ To assist in diagnosing advanced network problems, you may consider adding `cdn-
 timestamp+api_key+recv_window+queryString
 
 # param_str
-"1658384314791XXXXXXXXXX5000category=option&symbol=BTC-29JUL22-25000-C"
+"1658384314791XXXXXXXXXX5000merchantId=305142568&paymentType=E_COMMERCE&payId=01JY2KM5QNPXR8S4HTJZT9BC12"
 
 # parse
 timestamp = "1658384314791"
 api_key = "XXXXXXXXXX"
 recv_window = "5000"
-queryString = "category=option&symbol=BTC-29JUL22-25000-C"
+queryString = "merchantId=305142568&paymentType=E_COMMERCE&payId=01JY2KM5QNPXR8S4HTJZT9BC12"
 ```
 
 </TabItem>
@@ -106,7 +106,7 @@ raw_request_body = {"category": "option"}
 <TabItem value="GET" label="GET">
 
 ```http
-GET /v5/order/realtime?category=option&symbol=BTC-29JUL22-25000-C HTTP/1.1
+GET /v5/bybitpay/pay_result?merchantId=305142568&paymentType=E_COMMERCE&payId=01JY2KM5QNPXR8S4HTJZT9BC12 HTTP/1.1
 Host: api-testnet.bybit.eu
 -H 'X-BAPI-SIGN: XXXXXXXXXX' \
 -H 'X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx' \

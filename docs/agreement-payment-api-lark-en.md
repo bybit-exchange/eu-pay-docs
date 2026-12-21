@@ -592,14 +592,14 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
 | singleLimit | object | No | Single transaction limit configuration |
 | singleLimit.amount | string | No | Limit amount (required when passing singleLimit) |
 | singleLimit.currency | string | No | Currency code (required when passing singleLimit) |
-| singleLimit.currencyType | string | No | Currency type: FIAT(fiat) / CRYPTO(cryptocurrency) (required when passing singleLimit) |
+| singleLimit.currencyType | string | No | Currency type: CRYPTO (EURC and USDC) (required when passing singleLimit) |
 | singleLimit.chain | string | No | Chain network (optional for cryptocurrency, e.g.: ERC20/TRC20/Arbitrum) |
 | singleLimit.chainAddress | string | No | Chain address (required for dynamic on-chain settlement) |
 | periodLimits | array | No | Period limit configuration list (supports configuring limits for multiple period types) |
 | periodLimits[].periodType | string | No | Period type: DAY/WEEK/MONTH/YEAR (required when passing periodLimits) |
 | periodLimits[].amount | string | No | Period limit amount (required when passing periodLimits) |
 | periodLimits[].currency | string | No | Currency code (required when passing periodLimits) |
-| periodLimits[].currencyType | string | No | Currency type: FIAT(fiat) / CRYPTO(cryptocurrency) (required when passing periodLimits) |
+| periodLimits[].currencyType | string | No | Currency type: CRYPTO (EURC and USDC) (required when passing periodLimits) |
 | periodLimits[].chain | string | No | Chain network (optional for cryptocurrency, e.g.: ERC20/TRC20/Arbitrum) |
 | periodLimits[].chainAddress | string | No | Chain address (required for dynamic on-chain settlement) |
 | notifyUrl | string | Yes | Sign result async notification URL |
@@ -620,7 +620,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
   "signValidTime": "2026-12-23T10:30:00Z",
   "singleLimit": {
     "amount": "100000",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "CRYPTO",
     "chain": "TRC20"
   },
@@ -628,7 +628,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
     {
       "periodType": "DAY",
       "amount": "500000",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     }
@@ -775,7 +775,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
 | amount | object | Yes | Deduction amount |
 | amount.total | string | Yes | Deduction amount (minimum unit) |
 | amount.currency | string | Yes | Currency code |
-| amount.currencyType | string | Yes | Currency type: FIAT(fiat) / CRYPTO(cryptocurrency) |
+| amount.currencyType | string | Yes | Currency type: CRYPTO (EURC and USDC) |
 | amount.chain | string | No | Chain network (required in dynamic chain settlement mode, e.g.: ERC20/TRC20/Arbitrum) |
 | amount.chainAddress | string | No | Chain address (required in dynamic chain settlement mode) |
 | orderInfo | object | Yes | Order information |
@@ -811,9 +811,9 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
 | result.amount | object | Merchant requested amount (same as request) |
 | result.amount.total | string | Amount (minimum unit) |
 | result.amount.currency | string | Currency code |
-| result.amount.currencyType | string | Currency type: FIAT/CRYPTO |
+| result.amount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | result.cryptoPayment | object | User's actual cryptocurrency payment info (returned for fiat orders) |
-| result.cryptoPayment.currency | string | Cryptocurrency currency (e.g.: USDT/BTC/ETH) |
+| result.cryptoPayment.currency | string | Cryptocurrency currency (`EURC` or `USDC` only) |
 | result.cryptoPayment.amount | string | Cryptocurrency amount |
 | result.cryptoPayment.chain | string | Chain network (e.g.: TRC20/ERC20) |
 | result.cryptoPayment.exchangeRate | string | Exchange rate (1 fiat = ? cryptocurrency) |
@@ -833,7 +833,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
   "sceneCode": "TAXI",
   "amount": {
     "total": "2350",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "CRYPTO",
     "chain": "TRC20"
   },
@@ -857,7 +857,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
 }
 ```
 
-#### Request Example (Fiat Currency Order)
+#### Request Example (USDC Order)
 
 ```json
 {
@@ -869,8 +869,8 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
   "sceneCode": "TAXI",
   "amount": {
     "total": "10000",
-    "currency": "USD",
-    "currencyType": "FIAT"
+    "currency": "USDC",
+    "currencyType": "CRYPTO"
   },
   "orderInfo": {
     "orderTitle": "Ride fare",
@@ -894,7 +894,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
     "status": "SUCCESS",
     "amount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -903,7 +903,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
 }
 ```
 
-#### Response Example (Fiat Order, User Pays with Cryptocurrency)
+#### Response Example (USDC Order)
 
 ```json
 {
@@ -916,11 +916,11 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
     "status": "SUCCESS",
     "amount": {
       "total": "10000",
-      "currency": "USD",
-      "currencyType": "FIAT"
+      "currency": "USDC",
+      "currencyType": "CRYPTO"
     },
     "cryptoPayment": {
-      "currency": "USDT",
+      "currency": "USDC",
       "amount": "10005.50",
       "chain": "TRC20",
       "exchangeRate": "1.00055",
@@ -944,7 +944,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
     "status": "PROCESSING",
     "amount": {
       "total": "5000",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     }
@@ -965,7 +965,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
     "status": "FAILED",
     "amount": {
       "total": "5000",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -1003,14 +1003,14 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
 | signParams.singleLimit | object | No | Single transaction limit configuration |
 | signParams.singleLimit.amount | string | Conditional | Limit amount (required when passing singleLimit) |
 | signParams.singleLimit.currency | string | Conditional | Currency code (required when passing singleLimit) |
-| signParams.singleLimit.currencyType | string | Conditional | Currency type: FIAT/CRYPTO (required when passing singleLimit) |
+| signParams.singleLimit.currencyType | string | Conditional | Currency type: CRYPTO (EURC and USDC) (required when passing singleLimit) |
 | signParams.singleLimit.chain | string | No | Chain network (optional for cryptocurrency) |
 | signParams.singleLimit.chainAddress | string | No | Chain address (required for dynamic on-chain settlement) |
 | signParams.periodLimits | array | No | Period limit configuration list |
 | signParams.periodLimits[].periodType | string | Conditional | Period type: DAY/WEEK/MONTH/YEAR (required when passing periodLimits) |
 | signParams.periodLimits[].amount | string | Conditional | Period limit amount (required when passing periodLimits) |
 | signParams.periodLimits[].currency | string | Conditional | Currency code (required when passing periodLimits) |
-| signParams.periodLimits[].currencyType | string | Conditional | Currency type: FIAT/CRYPTO (required when passing periodLimits) |
+| signParams.periodLimits[].currencyType | string | Conditional | Currency type: CRYPTO (EURC and USDC) (required when passing periodLimits) |
 | signParams.periodLimits[].chain | string | No | Chain network (optional for cryptocurrency) |
 | signParams.periodLimits[].chainAddress | string | No | Chain address (required for dynamic on-chain settlement) |
 | signParams.signNotifyUrl | string | No | Sign result async notification URL |
@@ -1024,7 +1024,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
 | payParams.amount | object | Yes | Deduction amount |
 | payParams.amount.total | string | Yes | Deduction amount (minimum unit) |
 | payParams.amount.currency | string | Yes | Currency code |
-| payParams.amount.currencyType | string | Yes | Currency type: FIAT/CRYPTO |
+| payParams.amount.currencyType | string | Yes | Currency type: CRYPTO (EURC and USDC) |
 | payParams.amount.chain | string | No | Chain network (required in dynamic chain settlement mode) |
 | payParams.amount.chainAddress | string | No | Chain address (required in dynamic chain settlement mode) |
 | payParams.orderInfo | object | Yes | Order information |
@@ -1071,7 +1071,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
 | result.payResult.amount | object | Merchant requested amount |
 | result.payResult.amount.total | string | Amount (minimum unit) |
 | result.payResult.amount.currency | string | Currency code |
-| result.payResult.amount.currencyType | string | Currency type: FIAT/CRYPTO |
+| result.payResult.amount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | result.payResult.cryptoPayment | object | User's actual cryptocurrency payment info (returned for fiat order) |
 | result.payResult.cryptoPayment.currency | string | Cryptocurrency currency |
 | result.payResult.cryptoPayment.amount | string | Cryptocurrency amount |
@@ -1096,7 +1096,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
     "signValidTime": "2026-12-23T10:30:00Z",
     "singleLimit": {
       "amount": "100000",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -1104,7 +1104,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
       {
         "periodType": "DAY",
         "amount": "500000",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO",
         "chain": "TRC20"
       }
@@ -1116,7 +1116,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
     "sceneCode": "TAXI",
     "amount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -1159,7 +1159,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
       "status": "PENDING",
       "amount": {
         "total": "2350",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO",
         "chain": "TRC20"
       },
@@ -1188,7 +1188,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
     "sceneCode": "TAXI",
     "amount": {
       "total": "3500",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -1216,7 +1216,7 @@ When rate limit is triggered, API returns HTTP status code `429`, response body 
       "status": "PROCESSING",
       "amount": {
         "total": "3500",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO",
         "chain": "TRC20"
       },
@@ -1282,7 +1282,7 @@ Sign result and payment result are sent as **independent notifications** to thei
     "agreementNo": "AGR202312230001",
     "amount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "payTime": "2023-12-23T10:35:05+00:00"
@@ -1390,7 +1390,7 @@ Sign result and payment result are sent as **independent notifications** to thei
 | refundAmount | object | Yes | Refund amount |
 | refundAmount.total | string | Yes | Refund amount (minimum unit) |
 | refundAmount.currency | string | Yes | Currency code |
-| refundAmount.currencyType | string | Yes | Currency type: FIAT(fiat) / CRYPTO(cryptocurrency) |
+| refundAmount.currencyType | string | Yes | Currency type: CRYPTO (EURC and USDC) |
 | refundReason | string | No | Refund reason |
 | notifyUrl | string | Yes | Refund result async notification URL |
 
@@ -1405,7 +1405,7 @@ Sign result and payment result are sent as **independent notifications** to thei
   "outRefundNo": "TAXI_RF20231223001",
   "refundAmount": {
     "total": "2350",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "CRYPTO"
   },
   "refundReason": "User cancelled order",
@@ -1441,7 +1441,7 @@ Sign result and payment result are sent as **independent notifications** to thei
     "status": "SUCCESS",
     "refundAmount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "refundTime": "2023-12-23T11:30:00Z"
@@ -1462,7 +1462,7 @@ Sign result and payment result are sent as **independent notifications** to thei
     "status": "PROCESSING",
     "refundAmount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     }
   }
@@ -1482,7 +1482,7 @@ Sign result and payment result are sent as **independent notifications** to thei
     "status": "FAILED",
     "refundAmount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "failureReason": "REFUND_AMOUNT_EXCEED"
@@ -1546,7 +1546,7 @@ GET /v5/pay/agreement/query?merchantId=M123456789&userId=U_123456789&agreementTy
     "validTime": "2024-12-23T10:30:00Z",
     "singleLimit": {
       "amount": "100000",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -1554,14 +1554,14 @@ GET /v5/pay/agreement/query?merchantId=M123456789&userId=U_123456789&agreementTy
       {
         "periodType": "DAY",
         "amount": "500000",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO",
         "chain": "TRC20"
       }
     ],
     "usedQuota": {
       "dayUsed": "50000",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     }
   }
@@ -1691,7 +1691,7 @@ GET /v5/pay/agreement/transaction/query?merchantId=M123456789&userId=U_123456789
 | result.tradeDetail.amount | object | Merchant requested amount |
 | result.tradeDetail.amount.total | string | Amount (minimum unit) |
 | result.tradeDetail.amount.currency | string | Currency code |
-| result.tradeDetail.amount.currencyType | string | Currency type: FIAT/CRYPTO |
+| result.tradeDetail.amount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | result.tradeDetail.amount.chain | string | Chain network |
 | result.tradeDetail.cryptoPayment | object | Defined by the response schema but not populated by the current query implementation |
 | result.tradeDetail.payTime | string | Payment time |
@@ -1724,7 +1724,7 @@ GET /v5/pay/agreement/transaction/query?merchantId=M123456789&userId=U_123456789
 | result.refundDetail.refundAmount | object | Refund amount |
 | result.refundDetail.refundAmount.total | string | Refund amount (minimum unit) |
 | result.refundDetail.refundAmount.currency | string | Currency code |
-| result.refundDetail.refundAmount.currencyType | string | Currency type: FIAT/CRYPTO |
+| result.refundDetail.refundAmount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | result.refundDetail.refundTime | string | Refund success time |
 | result.refundDetail.failureReason | string | Failure reason |
 | result.refundDetail.customerInfo | object | Customer KYC information; returned only for successful orders when enabled for the merchant |
@@ -1747,8 +1747,8 @@ GET /v5/pay/agreement/transaction/query?merchantId=M123456789&userId=U_123456789
       "status": "SUCCESS",
       "amount": {
         "total": "10000",
-        "currency": "USD",
-        "currencyType": "FIAT",
+        "currency": "USDC",
+        "currencyType": "CRYPTO",
         "chain": ""
       },
       "payTime": "2023-12-23T10:30:00Z",
@@ -1778,7 +1778,7 @@ GET /v5/pay/agreement/transaction/query?merchantId=M123456789&userId=U_123456789
       "status": "SUCCESS",
       "refundAmount": {
         "total": "2350",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO"
       },
       "refundTime": "2023-12-23T11:30:00Z",
@@ -1834,7 +1834,7 @@ GET /v5/pay/agreement/transaction/list?merchantId=M123456789&userId=U_123456789&
 | result.tradeList[].amount | object | Merchant requested amount |
 | result.tradeList[].amount.total | string | Amount (minimum unit) |
 | result.tradeList[].amount.currency | string | Currency code |
-| result.tradeList[].amount.currencyType | string | Currency type: FIAT/CRYPTO |
+| result.tradeList[].amount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | result.tradeList[].amount.chain | string | Chain network |
 | result.tradeList[].cryptoPayment | object | Defined by the response schema but not populated by the current list implementation |
 | result.tradeList[].payTime | string | Payment time |
@@ -1847,7 +1847,7 @@ GET /v5/pay/agreement/transaction/list?merchantId=M123456789&userId=U_123456789&
 | result.refundList[].refundAmount | object | Refund amount |
 | result.refundList[].refundAmount.total | string | Refund amount (minimum unit) |
 | result.refundList[].refundAmount.currency | string | Currency code |
-| result.refundList[].refundAmount.currencyType | string | Currency type: FIAT/CRYPTO |
+| result.refundList[].refundAmount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | result.refundList[].refundTime | string | Refund success time |
 | result.refundList[].failureReason | string | Failure reason (returned on failure) |
 
@@ -1868,8 +1868,8 @@ GET /v5/pay/agreement/transaction/list?merchantId=M123456789&userId=U_123456789&
         "status": "SUCCESS",
         "amount": {
           "total": "10000",
-          "currency": "USD",
-          "currencyType": "FIAT",
+          "currency": "USDC",
+          "currencyType": "CRYPTO",
           "chain": ""
         },
         "payTime": "2023-12-23T10:30:00Z"
@@ -1899,7 +1899,7 @@ GET /v5/pay/agreement/transaction/list?merchantId=M123456789&userId=U_123456789&
         "status": "SUCCESS",
         "refundAmount": {
           "total": "2350",
-          "currency": "USDT",
+          "currency": "USDC",
           "currencyType": "CRYPTO"
         },
         "refundTime": "2023-12-23T11:30:00Z",
@@ -2068,7 +2068,7 @@ All Webhook notifications use a unified three-part structure:
 | amount | object | Amount object |
 | amount.total | string | Amount (minimum unit) |
 | amount.currency | string | Currency code |
-| amount.currencyType | string | Currency type: FIAT/CRYPTO |
+| amount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | payTime | string | Payment time |
 | failureCode | string | Failure error code (returned on failure, 9-digit string) |
 | failureReason | string | Failure reason description (returned on failure) |
@@ -2091,7 +2091,7 @@ All Webhook notifications use a unified three-part structure:
     "status": "SUCCESS",
     "amount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "payTime": "2023-12-23 10:30:00"
@@ -2119,7 +2119,7 @@ All Webhook notifications use a unified three-part structure:
     "status": "FAILED",
     "amount": {
       "total": "5000",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "failureCode": "139002003",
@@ -2183,7 +2183,7 @@ All Webhook notifications use a unified three-part structure:
 | refundAmount | object | Refund amount object |
 | refundAmount.total | string | Refund amount (minimum unit) |
 | refundAmount.currency | string | Currency code |
-| refundAmount.currencyType | string | Currency type: FIAT/CRYPTO |
+| refundAmount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | refundTime | string | Refund success time |
 | failureCode | string | Failure error code (returned on failure, 9-digit string) |
 | failureReason | string | Failure reason description (returned on failure) |
@@ -2210,7 +2210,7 @@ All Webhook notifications use a unified three-part structure:
     "status": "SUCCESS",
     "refundAmount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "refundTime": "2023-12-23 11:30:00"
@@ -2242,7 +2242,7 @@ All Webhook notifications use a unified three-part structure:
     "status": "FAILED",
     "refundAmount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "failureCode": "139002003",
@@ -2380,7 +2380,7 @@ All Webhook notifications use a unified three-part structure:
 | amount | object | Amount object |
 | amount.total | string | Amount (minimum unit) |
 | amount.currency | string | Currency code |
-| amount.currencyType | string | Currency type: FIAT/CRYPTO |
+| amount.currencyType | string | Currency type: CRYPTO (EURC and USDC) |
 | failureReason | string | Failure reason |
 | timeoutTime | string | Timeout time |
 
@@ -2403,7 +2403,7 @@ All Webhook notifications use a unified three-part structure:
     "merchantUserId": "merchant_user_123",
     "amount": {
       "total": "5000",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "failureReason": "ORDER_TIMEOUT",
@@ -2976,7 +2976,7 @@ REQUEST_BODY='{
   "sceneCode": "TAXI",
   "amount": {
     "total": "2350",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "CRYPTO",
     "chain": "TRC20"
   },
@@ -3022,7 +3022,7 @@ curl -X POST "${API_HOST}${API_PATH}" \
     "status": "PROCESSING",
     "amount": {
       "total": "2350",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     }
@@ -3327,60 +3327,28 @@ Scene codes are defined with reference to bank MCC (Merchant Category Code) indu
 
 ### 7.2 Currency List
 
-#### Fiat Currency (Fiat)
+EU supports **EURC and USDC only**.
 
-| Currency Code | Description | Standard |
+| Currency Code | Description | Currency Type |
 | --- | --- | --- |
-| CNY | Chinese Yuan | ISO 4217 |
-| USD | US Dollar | ISO 4217 |
-| EUR | Euro | ISO 4217 |
-| GBP | British Pound | ISO 4217 |
-| JPY | Japanese Yen | ISO 4217 |
-| KRW | Korean Won | ISO 4217 |
-| SGD | Singapore Dollar | ISO 4217 |
-| HKD | Hong Kong Dollar | ISO 4217 |
-| AUD | Australian Dollar | ISO 4217 |
-| CAD | Canadian Dollar | ISO 4217 |
-
-#### Cryptocurrency (Crypto)
-
-| Currency Code | Description | Network |
-| --- | --- | --- |
-| USDT | Tether | ERC20/TRC20/Arbitrum/Optimism |
-| USDC | USD Coin | ERC20/TRC20/Arbitrum/Optimism |
-| BTC | Bitcoin | Bitcoin |
-| ETH | Ethereum | Ethereum |
-| BNB | Binance Coin | BSC |
-| SOL | Solana | Solana |
-| XRP | Ripple | Ripple |
-| DOGE | Dogecoin | Dogecoin |
-| TRX | Tron | Tron |
-| MATIC | Polygon | Polygon |
-| ARB | Arbitrum | Arbitrum |
-| OP | Optimism | Optimism |
-
-#### Currency Type Enum
-
-| Type Code | Description |
-| --- | --- |
-| FIAT | Fiat Currency |
-| CRYPTO | Cryptocurrency |
+| EURC | Euro-backed stablecoin | CRYPTO |
+| USDC | US dollar-backed stablecoin | CRYPTO |
 
 ### 7.3 Chain Network List
 
-| Chain Network Code | Description | Supported Currencies |
-| --- | --- | --- |
-| ERC20 | Ethereum Network | USDT, USDC, ETH |
-| TRC20 | Tron Network | USDT, USDC, TRX |
-| Arbitrum | Arbitrum L2 Network | USDT, USDC, ARB, ETH |
-| Optimism | Optimism L2 Network | USDT, USDC, OP, ETH |
-| BSC | Binance Smart Chain | BNB, USDT, USDC |
-| Polygon | Polygon Network | MATIC, USDT, USDC |
-| Solana | Solana Network | SOL, USDT, USDC |
-| Bitcoin | Bitcoin Network | BTC |
-| Tron | Tron Native Network | TRX |
-| Ripple | Ripple Network | XRP |
-| Dogecoin | Dogecoin Network | DOGE |
+| Chain Network Code | Description |
+| --- | --- |
+| ERC20 | Ethereum Network |
+| TRC20 | Tron Network |
+| Arbitrum | Arbitrum L2 Network |
+| Optimism | Optimism L2 Network |
+| BSC | Binance Smart Chain |
+| Polygon | Polygon Network |
+| Solana | Solana Network |
+| Bitcoin | Bitcoin Network |
+| Tron | Tron Native Network |
+| Ripple | Ripple Network |
+| Dogecoin | Dogecoin Network |
 
 **Notes**:
 - When initiating transaction, `chain` field needs to match `currency`
@@ -3394,31 +3362,9 @@ Scene codes are defined with reference to bank MCC (Merchant Category Code) indu
 - All amounts are transmitted as string type to avoid floating-point precision loss
 - Amount values are integer representation of minimum units (no decimal point)
 
-#### Fiat Currency Precision
+#### Supported Currency Precision
 
-| Currency | Minimum Unit | Precision Description | Example |
-| --- | --- | --- | --- |
-| USD | cent | 2 decimals | "10000" = 100.00 USD |
-| EUR | cent | 2 decimals | "5000" = 50.00 EUR |
-| CNY | fen | 2 decimals | "10000" = 100.00 CNY |
-| JPY | yen | 0 decimals | "1000" = 1000 JPY |
-| KRW | won | 0 decimals | "50000" = 50000 KRW |
-| GBP | pence | 2 decimals | "2000" = 20.00 GBP |
-| SGD | cent | 2 decimals | "1500" = 15.00 SGD |
-| HKD | cent | 2 decimals | "7800" = 78.00 HKD |
-
-#### Cryptocurrency Precision
-
-| Currency | Minimum Unit | Precision (Decimals) | Example |
-| --- | --- | --- | --- |
-| USDT | minimum unit | 6 | "1000000" = 1.000000 USDT |
-| USDC | minimum unit | 6 | "1000000" = 1.000000 USDC |
-| BTC | satoshi | 8 | "100000000" = 1.00000000 BTC |
-| ETH | wei | 18 | "1000000000000000000" = 1.0 ETH |
-| TRX | sun | 6 | "1000000" = 1.000000 TRX |
-| SOL | lamport | 9 | "1000000000" = 1.000000000 SOL |
-| BNB | jager | 8 | "100000000" = 1.00000000 BNB |
-| DOGE | koinu | 8 | "100000000" = 1.00000000 DOGE |
+Use the merchant's configured amount precision for EURC and USDC. Refund precision must remain consistent with the original transaction.
 
 #### Notes
 

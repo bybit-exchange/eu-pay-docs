@@ -46,7 +46,7 @@ Query deduction transaction and refund record lists under an agreement with pagi
 | result.tradeList[].amount | object | Merchant requested amount |
 | result.tradeList[].amount.total | string | Amount in the transaction currency as a decimal string |
 | result.tradeList[].amount.currency | string | Currency code |
-| result.tradeList[].amount.currencyType | string | Currency type: `FIAT` / `CRYPTO` |
+| result.tradeList[].amount.currencyType | string | Currency type: `CRYPTO` for EURC and USDC |
 | result.tradeList[].amount.chain | string | Chain network |
 | result.tradeList[].cryptoPayment | object | Defined by the response schema but not populated by the current list implementation |
 | result.tradeList[].payTime | string | Payment time |
@@ -59,7 +59,7 @@ Query deduction transaction and refund record lists under an agreement with pagi
 | result.refundList[].refundAmount | object | Refund amount |
 | result.refundList[].refundAmount.total | string | Refund amount in the original transaction currency as a decimal string |
 | result.refundList[].refundAmount.currency | string | Currency code |
-| result.refundList[].refundAmount.currencyType | string | Currency type: `FIAT` / `CRYPTO` |
+| result.refundList[].refundAmount.currencyType | string | Currency type: `CRYPTO` for EURC and USDC |
 | result.refundList[].refundTime | string | Refund success time |
 | result.refundList[].failureReason | string | Failure reason (returned on failure) |
 
@@ -125,7 +125,7 @@ Authorization: Bearer {access_token}
         "status": "SUCCESS",
         "amount": {
           "total": "23.50",
-          "currency": "USDT",
+          "currency": "USDC",
           "currencyType": "CRYPTO",
           "chain": "TRC20"
         },
@@ -156,7 +156,7 @@ Authorization: Bearer {access_token}
         "status": "SUCCESS",
         "refundAmount": {
           "total": "23.50",
-          "currency": "USDT",
+          "currency": "USDC",
           "currencyType": "CRYPTO"
         },
         "refundTime": "2026-01-07T11:30:00Z",

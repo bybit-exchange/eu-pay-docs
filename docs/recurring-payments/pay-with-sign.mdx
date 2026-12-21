@@ -34,14 +34,14 @@ Create a sign request and a deduction order, or create a deduction order under a
 | signParams.singleLimit | object | No | Single transaction limit configuration |
 | signParams.singleLimit.amount | string | Conditional | Limit amount (required when passing singleLimit) |
 | signParams.singleLimit.currency | string | Conditional | Currency code (required when passing singleLimit) |
-| signParams.singleLimit.currencyType | string | Conditional | `FIAT` or `CRYPTO` (required when passing singleLimit) |
+| signParams.singleLimit.currencyType | string | Conditional | `CRYPTO` for EURC and USDC (required when passing singleLimit) |
 | signParams.singleLimit.chain | string | No | Chain network (optional for cryptocurrency, e.g., BSC, TRX, ARBI, LTC, SOL, ETH, TON, APTOS) |
 | signParams.singleLimit.chainAddress | string | No | Chain address (required in dynamic chain settlement mode) |
 | signParams.periodLimits | array | No | Period limit configuration list |
 | signParams.periodLimits[].periodType | string | Conditional | Period type: `DAY`/`WEEK`/`MONTH`/`YEAR` |
 | signParams.periodLimits[].amount | string | Conditional | Period limit amount |
 | signParams.periodLimits[].currency | string | Conditional | Currency code |
-| signParams.periodLimits[].currencyType | string | Conditional | `FIAT` or `CRYPTO` |
+| signParams.periodLimits[].currencyType | string | Conditional | `CRYPTO` for EURC and USDC |
 | signParams.periodLimits[].chain | string | No | Chain network (optional for cryptocurrency, e.g., BSC, TRX, ARBI, LTC, SOL, ETH, TON, APTOS) |
 | signParams.periodLimits[].chainAddress | string | No | Chain address (required in dynamic chain settlement mode) |
 | signParams.signNotifyUrl | string | No | Sign result async notification URL |
@@ -55,7 +55,7 @@ Create a sign request and a deduction order, or create a deduction order under a
 | payParams.amount | object | **Yes** | Deduction amount |
 | payParams.amount.total | string | **Yes** | Amount in the specified currency as a decimal string. Use the configured precision for that currency. |
 | payParams.amount.currency | string | **Yes** | Currency code |
-| payParams.amount.currencyType | string | **Yes** | `FIAT` or `CRYPTO` |
+| payParams.amount.currencyType | string | **Yes** | `CRYPTO` for EURC and USDC |
 | payParams.amount.chain | string | Conditional | Network for the merchant's settlement currency. Required for [dynamic on-chain settlement](appendix#chain-network-list). |
 | payParams.amount.chainAddress | string | Conditional | Receiving address on the settlement network. Required for dynamic on-chain settlement. |
 | payParams.orderInfo | object | **Yes** | Order information |
@@ -104,7 +104,7 @@ Create a sign request and a deduction order, or create a deduction order under a
 | result.payResult.amount | object | Merchant requested amount |
 | result.payResult.amount.total | string | Amount in the specified currency as a decimal string |
 | result.payResult.amount.currency | string | Currency code |
-| result.payResult.amount.currencyType | string | Currency type: `FIAT` / `CRYPTO` |
+| result.payResult.amount.currencyType | string | Currency type: `CRYPTO` for EURC and USDC |
 | result.payResult.payTime | string | Payment success time (empty before success) |
 | result.payResult.failureReason | string | Failure reason (returned on failure) |
 
@@ -124,7 +124,7 @@ Create a sign request and a deduction order, or create a deduction order under a
     "signValidTime": "2026-12-23T10:30:00Z",
     "singleLimit": {
       "amount": "100.00",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -132,7 +132,7 @@ Create a sign request and a deduction order, or create a deduction order under a
       {
         "periodType": "DAY",
         "amount": "500.00",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO",
         "chain": "TRC20"
       }
@@ -144,7 +144,7 @@ Create a sign request and a deduction order, or create a deduction order under a
     "sceneCode": "TAXI",
     "amount": {
       "total": "23.50",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -186,7 +186,7 @@ Create a sign request and a deduction order, or create a deduction order under a
       "status": "PROCESSING",
       "amount": {
         "total": "23.50",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO",
         "chain": "TRC20"
       },
@@ -213,7 +213,7 @@ The sign request starts in `INIT` and the deduction order starts in `PROCESSING`
     "sceneCode": "TAXI",
     "amount": {
       "total": "35.00",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
@@ -240,7 +240,7 @@ The sign request starts in `INIT` and the deduction order starts in `PROCESSING`
       "status": "PROCESSING",
       "amount": {
         "total": "35.00",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO",
         "chain": "TRC20"
       },

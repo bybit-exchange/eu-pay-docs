@@ -14,44 +14,21 @@ POST `/v5/bybitpay/fx/convert`
 |clientId |false|string |Merchant client ID|
 |[paymentType](data-model/payment-type) | **true**|string |Payment type|
 |orderAmount | **true**|string |Order amount|
-|orderCurrency | **true**|string |Order currency (uppercase, e.g., `EUR`, `USD`, `USDT`)|
-|orderCurrencyType |**true**|string |Currency type (`fiat` or `crypto`)|
-|settleCurrency |**true**|string |Settle currency (`USDT`/`USDC`/`BTC`)|
-|settleCurrencyType |**true**|string |Currency type (`fiat` or `crypto`)|
+|orderCurrency | **true**|string |Order currency: `EURC` or `USDC` only (uppercase)|
+|orderCurrencyType |**true**|string |Currency type: `crypto` for `EURC` and `USDC`|
+|settleCurrency |**true**|string |Settlement currency: `EURC` or `USDC` only|
+|settleCurrencyType |**true**|string |Currency type: `crypto` for `EURC` and `USDC`|
 
 ### Response Parameters
 | Parameter | Type | Comments|
 |:----- |:-----|----- |
 |quotationId |string |Return result quotationId to create order|
-|settleCurrency |string |Settle currency (`USDT`/`USDC`/`BTC`)|
+|settleCurrency |string |Settlement currency: `EURC` or `USDC` only|
 |settleAmount |string |Order settle amount|
 
 ### Request Example
 
-#### Crypto to Crypto (ETH to USDT)
-```http
-POST /v5/bybitpay/fx/convert HTTP/1.1
-Host: api.bybit.eu
-X-BAPI-SIGN: XXXXX
-X-BAPI-API-KEY: xxxxxxxxxxxxxxxxxx
-X-BAPI-TIMESTAMP: 1736233200000
-X-BAPI-RECV-WINDOW: 5000
-Content-Type: application/json
-
-{
-    "merchantId": "305142568",
-    "merchantName": "Digital Store",
-    "clientId": "client_001",
-    "paymentType": "E_COMMERCE",
-    "orderAmount": "0.5",
-    "orderCurrency": "ETH",
-    "orderCurrencyType": "crypto",
-    "settleCurrency": "USDT",
-    "settleCurrencyType": "crypto"
-}
-```
-
-#### Fiat to Crypto (EUR to USDT)
+#### EURC to USDC
 ```http
 POST /v5/bybitpay/fx/convert HTTP/1.1
 Host: api.bybit.eu
@@ -67,14 +44,14 @@ Content-Type: application/json
     "clientId": "client_001",
     "paymentType": "E_COMMERCE",
     "orderAmount": "100.00",
-    "orderCurrency": "EUR",
-    "orderCurrencyType": "fiat",
-    "settleCurrency": "USDT",
+    "orderCurrency": "EURC",
+    "orderCurrencyType": "crypto",
+    "settleCurrency": "USDC",
     "settleCurrencyType": "crypto"
 }
 ```
 
-#### Crypto to Crypto (BTC to USDC)
+#### USDC to EURC
 ```http
 POST /v5/bybitpay/fx/convert HTTP/1.1
 Host: api.bybit.eu
@@ -87,39 +64,42 @@ Content-Type: application/json
 {
     "merchantId": "305142568",
     "merchantName": "Digital Store",
+    "clientId": "client_001",
     "paymentType": "E_COMMERCE",
-    "orderAmount": "0.01",
-    "orderCurrency": "BTC",
+    "orderAmount": "100.00",
+    "orderCurrency": "USDC",
     "orderCurrencyType": "crypto",
-    "settleCurrency": "USDC",
+    "settleCurrency": "EURC",
     "settleCurrencyType": "crypto"
 }
 ```
 
 ### Response Example
 
-#### Crypto to Crypto Response
+The amounts below are illustrative; use the quotation returned by the API.
+
+#### EURC to USDC Response
 ```json
 {
     "retCode": 100000,
     "retMsg": "success",
     "result": {
         "quotationId": "QT1749825188001",
-        "settleCurrency": "USDT",
-        "settleAmount": "1250.50"
+        "settleCurrency": "USDC",
+        "settleAmount": "108.25"
     }
 }
 ```
 
-#### Fiat to Crypto Response
+#### USDC to EURC Response
 ```json
 {
     "retCode": 100000,
     "retMsg": "success",
     "result": {
         "quotationId": "QT1749825188002",
-        "settleCurrency": "USDT",
-        "settleAmount": "108.25"
+        "settleCurrency": "EURC",
+        "settleAmount": "92.38"
     }
 }
 ```

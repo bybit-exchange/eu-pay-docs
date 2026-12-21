@@ -51,64 +51,30 @@ Scene codes are based on MCC (Merchant Category Code) industry categories.
 
 ## Currency List
 
-The currencies below are examples. Which currencies you can use for recurring payments depends on your merchant configuration.
+EU supports **EURC and USDC only**.
 
-### Fiat Currency
-
-| Code | Description | Standard |
-|:-----|:------------|:---------|
-| CNY | Chinese Yuan | ISO 4217 |
-| USD | US Dollar | ISO 4217 |
-| EUR | Euro | ISO 4217 |
-| GBP | British Pound | ISO 4217 |
-| JPY | Japanese Yen | ISO 4217 |
-| KRW | Korean Won | ISO 4217 |
-| SGD | Singapore Dollar | ISO 4217 |
-| HKD | Hong Kong Dollar | ISO 4217 |
-| AUD | Australian Dollar | ISO 4217 |
-| CAD | Canadian Dollar | ISO 4217 |
-
-### Cryptocurrency
-
-| Code | Description | Networks |
-|:-----|:------------|:---------|
-| USDT | Tether | ERC20, TRC20, Arbitrum, Optimism |
-| USDC | USD Coin | ERC20, TRC20, Arbitrum, Optimism |
-| BTC | Bitcoin | Bitcoin |
-| ETH | Ethereum | Ethereum |
-| BNB | Binance Coin | BSC |
-| SOL | Solana | Solana |
-| XRP | Ripple | Ripple |
-| DOGE | Dogecoin | Dogecoin |
-| TRX | Tron | Tron |
-| MATIC | Polygon | Polygon |
-| ARB | Arbitrum | Arbitrum |
-| OP | Optimism | Optimism |
-
-### Currency Type
-
-| Type | Description |
-|:-----|:------------|
-| FIAT | Fiat Currency |
-| CRYPTO | Cryptocurrency |
+| Code | Description | Currency Type |
+|:-----|:------------|:--------------|
+| EURC | Euro-backed stablecoin | CRYPTO |
+| USDC | US dollar-backed stablecoin | CRYPTO |
 
 ---
 
 ## Chain Network List
 
-| Chain Code | Description | Example Currencies |
-|:-----------|:------------|:---------------------|
-| ERC20 | Ethereum Network | USDT, USDC, ETH |
-| TRC20 | Tron Network | USDT, USDC, TRX |
-| Arbitrum | Arbitrum L2 | USDT, USDC, ARB, ETH |
-| Optimism | Optimism L2 | USDT, USDC, OP, ETH |
-| BSC | Binance Smart Chain | BNB, USDT, USDC |
-| Polygon | Polygon Network | MATIC, USDT, USDC |
-| Solana | Solana Network | SOL, USDT, USDC |
-| Bitcoin | Bitcoin Network | BTC |
-| Tron | Tron Native | TRX |
-| Ripple | Ripple Network | XRP |
-| Dogecoin | Dogecoin Network | DOGE |
+| Chain Code | Description |
+|:-----------|:------------|
+| ERC20 | Ethereum Network |
+| TRC20 | Tron Network |
+| Arbitrum | Arbitrum L2 |
+| Optimism | Optimism L2 |
+| BSC | Binance Smart Chain |
+| Polygon | Polygon Network |
+| Solana | Solana Network |
+| Bitcoin | Bitcoin Network |
+| Tron | Tron Native |
+| Ripple | Ripple Network |
+| Dogecoin | Dogecoin Network |
 
 **Notes:**
 - For dynamic on-chain settlement, both `amount.chain` and `amount.chainAddress` are required. Use a network and receiving address for the merchant's configured settlement currency. `amount.currency` identifies the transaction currency and may differ from the settlement currency.

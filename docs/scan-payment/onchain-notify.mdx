@@ -12,7 +12,7 @@ POST `/v5/bybitpay/onchain/notify`
 |merchantTradeNo |**oneof**|string |Merchant trade order number, **required** if `payId` is not provided|
 |payId |**oneof**|string |The Bybit order ID, **required** if `merchantTradeNo` is not provided|
 |amount |**true**|double |Refund amount|
-|currency |**true**|string |Refund currency|
+|currency |**true**|string |Refund currency: `EURC` or `USDC` only|
 |onChainInfo |**true**|Object |User block chain info|
 |onChainInfo.chainType |**true**|string |The receiver's chain type (BSC/TRX/ARBI/LTC/SOL/ETH/TON/APTOS)|
 |onChainInfo.chainAddress |**true**|string |The receiver's chain address|
@@ -40,7 +40,7 @@ Content-Type: application/json
     "merchantTradeNo": "af8c2d1-5b3e-4a9f-b6c7-8d2e1f3a4b5c",
     "payId": "01JY2KM5QNPXR8S4HTJZT9BC12",
     "amount": "20",
-    "currency": "USDT",
+    "currency": "USDC",
     "onChainInfo": {
         "chainType": "TRC20",
         "chainAddress": "TXxx...xxxx",

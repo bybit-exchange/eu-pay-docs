@@ -45,7 +45,7 @@ At least one of `tradeNo`, `outTradeNo`, `refundNo`, or `outRefundNo` must be pr
 | result.tradeDetail.amount | object | Merchant requested amount |
 | result.tradeDetail.amount.total | string | Amount in the transaction currency as a decimal string |
 | result.tradeDetail.amount.currency | string | Currency code |
-| result.tradeDetail.amount.currencyType | string | Currency type: `FIAT` / `CRYPTO` |
+| result.tradeDetail.amount.currencyType | string | Currency type: `CRYPTO` for EURC and USDC |
 | result.tradeDetail.amount.chain | string | Chain network |
 | result.tradeDetail.cryptoPayment | object | Defined by the response schema but not populated by the current query implementation |
 | result.tradeDetail.payTime | string | Payment time |
@@ -78,7 +78,7 @@ At least one of `tradeNo`, `outTradeNo`, `refundNo`, or `outRefundNo` must be pr
 | result.refundDetail.refundAmount | object | Refund amount |
 | result.refundDetail.refundAmount.total | string | Refund amount in the original transaction currency as a decimal string |
 | result.refundDetail.refundAmount.currency | string | Currency code |
-| result.refundDetail.refundAmount.currencyType | string | Currency type: `FIAT` / `CRYPTO` |
+| result.refundDetail.refundAmount.currencyType | string | Currency type: `CRYPTO` for EURC and USDC |
 | result.refundDetail.refundTime | string | Refund success time |
 | result.refundDetail.failureReason | string | Failure reason |
 | result.refundDetail.customerInfo | object | Customer KYC information; returned only for successful orders when enabled for the merchant |
@@ -131,8 +131,8 @@ Authorization: Bearer {access_token}
       "status": "SUCCESS",
       "amount": {
         "total": "100.00",
-        "currency": "USD",
-        "currencyType": "FIAT",
+        "currency": "USDC",
+        "currencyType": "CRYPTO",
         "chain": ""
       },
       "payTime": "2026-01-07T10:30:00Z",
@@ -162,7 +162,7 @@ Authorization: Bearer {access_token}
       "status": "SUCCESS",
       "refundAmount": {
         "total": "23.50",
-        "currency": "USDT",
+        "currency": "USDC",
         "currencyType": "CRYPTO"
       },
       "refundTime": "2026-01-07T11:30:00Z",

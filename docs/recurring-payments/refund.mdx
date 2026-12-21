@@ -23,9 +23,9 @@ Initiate refund for a successful deduction transaction. Supports full and partia
 | outTradeNo | string | Either | Merchant order number |
 | outRefundNo | string | **Yes** | Merchant refund number (unique) |
 | refundAmount | object | **Yes** | Refund amount |
-| refundAmount.total | string | **Yes** | Decimal amount in the original transaction currency, such as `"10.00"` for 10.00 USDT |
+| refundAmount.total | string | **Yes** | Decimal amount in the original transaction currency, such as `"10.00"` for 10.00 USDC |
 | refundAmount.currency | string | **Yes** | Currency code |
-| refundAmount.currencyType | string | **Yes** | `FIAT` or `CRYPTO` |
+| refundAmount.currencyType | string | **Yes** | `CRYPTO` for EURC and USDC |
 | refundReason | string | No | Refund reason |
 | notifyUrl | string | **Yes** | Notification URL required in the request. The refund result is sent to the original payment's notification URL. |
 
@@ -74,7 +74,7 @@ Authorization: Bearer {access_token}
   "outRefundNo": "REFUND20260107001",
   "refundAmount": {
     "total": "23.50",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "CRYPTO"
   },
   "refundReason": "User requested cancellation",
@@ -101,7 +101,7 @@ Authorization: Bearer {access_token}
   "outRefundNo": "REFUND20260107002",
   "refundAmount": {
     "total": "10.00",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "CRYPTO"
   },
   "refundReason": "Partial service not provided",
@@ -126,7 +126,7 @@ Authorization: Bearer {access_token}
     "status": "SUCCESS",
     "refundAmount": {
       "total": "23.50",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     },
     "refundTime": "2026-01-07T11:30:00Z"
@@ -147,7 +147,7 @@ Authorization: Bearer {access_token}
     "status": "PROCESSING",
     "refundAmount": {
       "total": "10.00",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO"
     }
   }
