@@ -1,0 +1,99 @@
+docs/scan-payment/payment-result.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 73,111,147,160,235
+docs/guide.mdx
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 51
+docs/recurring-payments/sign-request.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 106,114,121
+  s_fda8feb74bc3ef::t_bcff9269e103ad 30,37
+docs/recurring-payments/list-transactions.mdx
+  s_fda8feb74bc3ef::t_bcff9269e103ad 49,62
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 128,159
+docs/scan-payment/data-model/pay-order.mdx
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 15-16,23
+docs/recurring-payments/deduction.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 26,95,130-131,171,177,197-198,202,221
+  s_fda8feb74bc3ef::t_bcff9269e103ad 28,110,185
+docs/scan-payment/payment-fx-convert.mdx
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 17-20,26,31,54,70,72,79-81,89,94,101-102
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 47,49,88
+  s_fda8feb74bc3ef::t_04d15ba34aa117 46
+docs/scan-payment/create-payment.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 54,118,170
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 24-25
+docs/scan-payment/data-model/refund-order.mdx
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 14,16
+docs/scan-payment/data-model/payment-method-detail.mdx
+  s_fda8feb74bc3ef::t_3b0a2d3b37757c 9
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 10
+docs/recurring-payments/webhooks/transaction.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 54,80,136,164,219
+docs/scan-payment/onchain-notify.mdx
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 15
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 43
+docs/scan-payment/payout.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 62,65,91,276
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 27-29
+docs/scan-payment/sign-algo.mdx
+  s_fda8feb74bc3ef::t_bcff9269e103ad 12-13,56,68
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 43,49,103,107
+docs/skills/SKILL.md
+  s_fda8feb74bc3ef::t_d7d0303b5be7c9 19-20
+docs/recurring-payments/pay-with-sign.mdx
+  s_fda8feb74bc3ef::t_bcff9269e103ad 37,44,58,107
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 127,135,147,189,216,243
+docs/recurring-payments/signature.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 174
+docs/scan-payment/guide.mdx
+  s_fda8feb74bc3ef::t_bcff9269e103ad 71,77,109
+docs/scan-payment/introduction.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 132,154
+  s_fda8feb74bc3ef::t_3b0a2d3b37757c 23
+docs/scan-payment/error.mdx
+  s_fda8feb74bc3ef::t_3b0a2d3b37757c 14
+docs/recurring-payments/query-transaction.mdx
+  s_fda8feb74bc3ef::t_bcff9269e103ad 48,81
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 134-135,165
+docs/scan-payment/payment-notify.mdx
+  s_fda8feb74bc3ef::t_3b0a2d3b37757c 304,319,338-341
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 152,165,231,262,293,320-321,389
+docs/scan-payment/data-model/settlement-order.mdx
+  s_fda8feb74bc3ef::t_3b0a2d3b37757c 36-37
+docs/changelog/bybit-pay.mdx
+  s_fda8feb74bc3ef::t_3b0a2d3b37757c 21
+docs/recurring-payments/appendix.mdx
+  s_fda8feb74bc3ef::t_bcff9269e103ad 54-59,65-77
+docs/agreement-payment-api-lark-en.md
+  s_fda8feb74bc3ef::t_bcff9269e103ad 595,602,778,814,816,860,906,1006,1013,1027,1074,1393,1694,1727,1837,1850,2071,2186,2383,3330,3332,3334-3335,3339-3351,3365,3367
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 623,631,836,872-873,897,919-920,923,947,968,1099,1107,1119,1162,1191,1219,1285,1408,1444,1465,1485,1549,1557,1564,1750-1751,1781,1871-1872,1902,2094,2122,2213,2245,2406,2979,3025
+docs/recurring-payments/refund.mdx
+  s_fda8feb74bc3ef::t_bcff9269e103ad 28
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 26,77,104,129,150
+docs/recurring-payments/query-agreement.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 78,86,93,101
+docs/scan-payment/refund.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 148,171,182
+docs/recurring-payments/introduction.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 209,250
+docs/scan-payment/settlement.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 111,116,120,124,128,140,145,149,153,157,169,174,178,182,186
+docs/scan-payment/data-model/payment-type.mdx
+  s_fda8feb74bc3ef::t_3b0a2d3b37757c 15
+docs/scan-payment/payment-status-mock.mdx
+  s_fda8feb74bc3ef::t_4ae7cfc563efbc 79,104
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "5122d9fabb0abfe1534cc33c8a754bdb8d25952b",
+  "prompts": {},
+  "sessions": {
+    "s_fda8feb74bc3ef": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2871f-c75e-7232-8447-ecd663690260",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "yu.xiao <yu.xiao@bybit.com>"
+    }
+  }
+}
