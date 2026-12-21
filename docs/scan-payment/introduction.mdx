@@ -20,7 +20,7 @@ sidebar_position: 0
 | 5.0 | 2025-05-28 | <li>Added customer uid in `/v5/bybitpay/pay_result` API and Payment Notify</li> |
 | 5.0 | 2025-06-01 | <li>Added crypto scale (8 decimal places for crypto currencies)</li> |
 | 5.0 | 2025-06-30 | <li>Updated signature algorithm</li> |
-| 5.01 | 2025-07-04 | <li>Added Payment FxConvert API</li><li>Support fiat or crypto to create order with different settlement currency</li> |
+| 5.01 | 2025-07-04 | <li>Added Payment FxConvert API</li><li>Support EURC and USDC orders with a different settlement currency</li> |
 | 5.01 | 2025-07-04 | <li>Made payout mccCode required</li> |
 | 5.01 | 2025-09-03 | <li>Added additional error codes</li> |
 | 5.01 | 2025-09-09 | <li>Added `remarks` field in `/v5/bybitpay/create_pay` and `/v5/bybitpay/pay_result` APIs</li> |
@@ -129,7 +129,7 @@ POST /v5/bybitpay/create_pay
     "paymentType": "E_COMMERCE",
     "merchantTradeNo": "ORDER-2026-0001",
     "orderAmount": "100",
-    "currency": "USDT",
+    "currency": "USDC",
     "webhookUrl": "https://merchant.com/webhook",
     "expireTime": 1800
 }
@@ -151,7 +151,7 @@ Receive payment result notification at your webhook URL:
     "payId": "01JY2KM5QNPXR8S4HTJZT9BC12",
     "status": "PAY_SUCCESS",
     "amount": "100",
-    "currency": "USDT"
+    "currency": "USDC"
 }
 ```
 

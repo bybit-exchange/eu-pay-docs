@@ -24,9 +24,9 @@ Choose exactly one recipient method for each request. Do not send both `payee.ui
 | `paymentType` | string | Yes | Payment Type |
 | `merchantTradeNo` | string | Yes | Merchant Order Number |
 | `amount` | string | Yes | Order Amount |
-| `currency` | string | Yes | Order Currency (uppercase, e.g., EUR, USD, USDT) |
-| `currencyType` | string | Yes | Currency Type (`fiat` or `crypto`) |
-| `combined` | boolean | No | Whether combined payment is supported (`true` or `false`), default `false`。eg：When merchant's USDT assets are insufficient for the order amount, can BTC or other crypto currency assets be exchanged for USDT |
+| `currency` | string | Yes | Order currency: `EURC` or `USDC` only (uppercase) |
+| `currencyType` | string | Yes | Currency type: `crypto` for `EURC` and `USDC` |
+| `combined` | boolean | No | Whether combined payment is supported (`true` or `false`), default `false`. For example, when USDC assets are insufficient, EURC assets can be exchanged for USDC. |
 | `webhookUrl` | string | No | API URL to call when order is successful or failed (max 256 characters) |
 | `payee` | `Payee` | Yes | Payee information. Pass `uid` for Payout to Account or `encryptedCard` for Payout to Card. See **Payout to Account** and **Payout to Card** for details. |
 | `env` | `Env` | Yes | Transaction Source |
@@ -59,10 +59,10 @@ The response structure is the same for both recipient methods.
       "payId": "01JXMVAX2K7YNP1081ST1KSCCC",
       "status": "INIT",
       "amount": "0.00001",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "crypto",
       "receiveAmount": "0.00001",
-      "receiveCurrency": "USDT",
+      "receiveCurrency": "USDC",
       "receiveCurrencyType": "crypto",
       "createTime": 1749825188,
       "paymentTime": 0,
@@ -88,7 +88,7 @@ Payout to Account is the default payout method. Send the recipient's Bybit UID i
 
 ```json
 {
-  "currency": "USDT",
+  "currency": "USDC",
   "currencyType": "crypto",
   "paymentType": "MERCHANT_PAYOUT",
   "merchantId": "1546593",
@@ -273,7 +273,7 @@ Never log or persist the plaintext key, card number, cardholder data, plaintext 
 
 ```json
 {
-  "currency": "USDT",
+  "currency": "USDC",
   "currencyType": "crypto",
   "paymentType": "MERCHANT_PAYOUT",
   "merchantId": "1546593",

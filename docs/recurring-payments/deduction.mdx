@@ -23,9 +23,9 @@ Execute automatic deduction from user's account using a signed agreement. This i
 | outTradeNo | string | **Yes** | Merchant order number (unique) |
 | sceneCode | string | **Yes** | [Scene code](appendix#scene-codes) - Supports 17 scenarios including TAXI, PARKING, SUBSCRIPTION, FOOD, ENTERTAINMENT, EDUCATION, etc. |
 | amount | object | **Yes** | Deduction amount |
-| amount.total | string | **Yes** | Decimal amount in the specified currency, such as `"23.50"` for 23.50 USDT |
+| amount.total | string | **Yes** | Decimal amount in the specified currency, such as `"23.50"` for 23.50 USDC |
 | amount.currency | string | **Yes** | Currency code |
-| amount.currencyType | string | **Yes** | `FIAT` or `CRYPTO` |
+| amount.currencyType | string | **Yes** | `CRYPTO` for EURC and USDC |
 | amount.chain | string | Conditional | Network for the merchant's settlement currency. Required for [dynamic on-chain settlement](appendix#chain-network-list). |
 | amount.chainAddress | string | Conditional | Receiving address on the settlement network. Required for dynamic on-chain settlement. |
 | orderInfo | object | **Yes** | Order information |
@@ -92,7 +92,7 @@ Authorization: Bearer {access_token}
   "sceneCode": "SUBSCRIPTION",
   "amount": {
     "total": "23.50",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "CRYPTO",
     "chain": "TRC20"
   },
@@ -107,7 +107,7 @@ Authorization: Bearer {access_token}
 }
 ```
 
-### Fiat Currency Order
+### USDC Order
 
 ```http
 POST /v5/pay/agreement/deduction HTTP/1.1
@@ -127,8 +127,8 @@ Authorization: Bearer {access_token}
   "sceneCode": "TAXI",
   "amount": {
     "total": "100.00",
-    "currency": "USD",
-    "currencyType": "FIAT"
+    "currency": "USDC",
+    "currencyType": "CRYPTO"
   },
   "orderInfo": {
     "orderTitle": "Ride fare",
@@ -168,13 +168,13 @@ Authorization: Bearer {access_token}
     "status": "SUCCESS",
     "amount": {
       "total": "23.50",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     },
     "cryptoPayment": {
       "transOrderNo": "TX202601070001",
-      "currency": "USDT",
+      "currency": "USDC",
       "chain": "TRC20"
     },
     "payTime": "2026-01-07T10:30:00Z"
@@ -182,7 +182,7 @@ Authorization: Bearer {access_token}
 }
 ```
 
-### Fiat Order Success
+### USDC Order Success
 
 ```json
 {
@@ -194,12 +194,12 @@ Authorization: Bearer {access_token}
     "status": "SUCCESS",
     "amount": {
       "total": "100.00",
-      "currency": "USD",
-      "currencyType": "FIAT"
+      "currency": "USDC",
+      "currencyType": "CRYPTO"
     },
     "cryptoPayment": {
       "transOrderNo": "TX202601070002",
-      "currency": "USD"
+      "currency": "USDC"
     },
     "payTime": "2026-01-07T10:30:00Z"
   }
@@ -218,7 +218,7 @@ Authorization: Bearer {access_token}
     "status": "PROCESSING",
     "amount": {
       "total": "50.00",
-      "currency": "USDT",
+      "currency": "USDC",
       "currencyType": "CRYPTO",
       "chain": "TRC20"
     }

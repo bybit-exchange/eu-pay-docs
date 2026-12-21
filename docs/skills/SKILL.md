@@ -16,6 +16,8 @@ sidebar_position: 0
 |:--------|:---------|:---------|
 | **QR Payment** | One-time scan-to-pay | Create order → Display QR → Webhook notify |
 
+Supported currencies: **EURC and USDC only**. Set `currencyType` to `crypto` for both.
+
 Base URL:
 - Mainnet: `https://api.bybit.eu`
 - Testnet: `https://api-testnet.bybit.eu`

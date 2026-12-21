@@ -21,8 +21,8 @@ POST `/v5/bybitpay/create_pay`
 |quotationId |false|string |Return result quotationId to create order|
 |goods |**true**|array&lt;[GoodType](data-model/good)&gt; |Product description|
 |orderAmount | **true**|string |Order amount|
-|currency | **true**|string |Order currency (uppercase, e.g., `EUR`, `USD`, `USDT`)|
-|currencyType |**true**|string |Currency type (`fiat` or `crypto`)|
+|currency | **true**|string |Order currency: `EURC` or `USDC` only (uppercase)|
+|currencyType |**true**|string |Currency type: `crypto` for `EURC` and `USDC`|
 |successUrl | **true**|string |URL to return after successful payment (max 256 characters)|
 |failedUrl | **true**|string |URL to return after failed payment (max 256 characters)|
 |webhookUrl |**true**|string |API URL to call when order is successful or failed (max 256 characters)|
@@ -51,7 +51,7 @@ Content-Type: application/json
     "paymentType": "E_COMMERCE",
     "merchantTradeNo": "af8c2d1-5b3e-4a9f-b6c7-8d2e1f3a4b5c",
     "orderAmount": "100",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "crypto",
     "successUrl": "https://www.merchant.com/success",
     "failedUrl": "https://www.merchant.com/failed",
@@ -115,7 +115,7 @@ Fields not listed below follow the common Payment Creation definition above.
   "paymentType": "E_COMMERCE",
   "paymentMethod": "AUTH",
   "orderAmount": "0",
-  "currency": "USDT",
+  "currency": "USDC",
   "currencyType": "crypto",
   "successUrl": "https://merchant.example.com/auth/success",
   "failedUrl": "https://merchant.example.com/auth/failed",
@@ -167,7 +167,7 @@ The response structure is shared by E-Commerce and Auth. For Auth, `result.order
             "payId": "01JY2KM5QNPXR8S4HTJZT9BC12",
             "status": "INIT",
             "amount": "100",
-            "currency": "USDT",
+            "currency": "USDC",
             "currencyType": "crypto",
             "createTime": 1736233200,
             "paymentTime": 0,

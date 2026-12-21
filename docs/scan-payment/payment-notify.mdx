@@ -149,7 +149,7 @@ IavMyjrhDKyBGZ0mI6eoREaC4bxl31RRkYtg9mNeU3TxsBM=
     "payId": "01JY2KM5QNPXR8S4HTJZT9BC12",
     "status": "PAY_SUCCESS",
     "amount": "100",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "crypto",
     "createTime": 1736233200,
     "paymentTime": 1736233260,
@@ -162,7 +162,7 @@ IavMyjrhDKyBGZ0mI6eoREaC4bxl31RRkYtg9mNeU3TxsBM=
 1. Generate timestamp: `1736236800`
 2. Convert JSON to string (minified, no extra spaces):
    ```
-   {"paymentType":"E_COMMERCE","merchantId":"305142568","clientId":"client_001","merchantTradeNo":"af8c2d1-5b3e-4a9f-b6c7-8d2e1f3a4b5c","payId":"01JY2KM5QNPXR8S4HTJZT9BC12","status":"PAY_SUCCESS","amount":"100","currency":"USDT","currencyType":"crypto","createTime":1736233200,"paymentTime":1736233260,"finishTime":1736233260}
+   {"paymentType":"E_COMMERCE","merchantId":"305142568","clientId":"client_001","merchantTradeNo":"af8c2d1-5b3e-4a9f-b6c7-8d2e1f3a4b5c","payId":"01JY2KM5QNPXR8S4HTJZT9BC12","status":"PAY_SUCCESS","amount":"100","currency":"USDC","currencyType":"crypto","createTime":1736233200,"paymentTime":1736233260,"finishTime":1736233260}
    ```
 3. Concatenate: `signContent = timestamp + jsonString`
    ```
@@ -228,7 +228,7 @@ Content-Type: application/json
     "payId": "01JY2KM5QNPXR8S4HTJZT9BC12",
     "status": "PAY_SUCCESS",
     "amount": "100",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "crypto",
     "createTime": 1736233200,
     "paymentTime": 1736233260,
@@ -259,7 +259,7 @@ Content-Type: application/json
     "payId": "01JY2KM5QNPXR8S4HTJZT9BC13",
     "status": "PAY_FAILED",
     "amount": "50",
-    "currency": "USDT",
+    "currency": "USDC",
     "currencyType": "crypto",
     "createTime": 1736233300,
     "paymentTime": 0,
@@ -290,7 +290,7 @@ Content-Type: application/json
     "merchantRefundNo": "RF-2026-0001",
     "payId": "01JY2KM5QNPXR8S4HTJZT9BC12",
     "refundStatus": "REFUND_SUCCESS",
-    "refundCurrency": "USDT",
+    "refundCurrency": "USDC",
     "amount": "50",
     "createTime": 1736234000
 }
@@ -301,7 +301,7 @@ Content-Type: application/json
 :::info Broker Prefund Feature
 This webhook is triggered for broker prefund orders (payment type: `BROKER_PREFUND`). It notifies merchants about cryptocurrency exchange/conversion order status updates.
 
-**Use Case**: When a merchant processes a fiat-to-crypto or crypto-to-fiat conversion through Bybit's broker service.
+**Use Case**: When a merchant processes a conversion between EURC and USDC through Bybit's broker service.
 :::
 
 ```http
@@ -316,9 +316,9 @@ Content-Type: application/json
     "status": "completed",
     "quoteTxId": "QUOTE-20260128-001",
     "exchangeRate": "1.0025",
-    "fromCoin": "USD",
-    "fromCoinType": "fiat",
-    "toCoin": "USDT",
+    "fromCoin": "EURC",
+    "fromCoinType": "crypto",
+    "toCoin": "USDC",
     "toCoinType": "crypto",
     "fromAmount": "1000.00",
     "toAmount": "998.75",
@@ -335,10 +335,10 @@ Content-Type: application/json
 | status | string | Order status: `pending`, `completed`, `failed`, `cancelled` |
 | quoteTxId | string | Quote transaction ID (price lock ID) |
 | exchangeRate | string | Exchange rate applied (unit price) |
-| fromCoin | string | Source currency/coin |
-| fromCoinType | string | Source currency type: `fiat` or `crypto` |
-| toCoin | string | Destination currency/coin |
-| toCoinType | string | Destination currency type: `fiat` or `crypto` |
+| fromCoin | string | Source currency: `EURC` or `USDC` only |
+| fromCoinType | string | Source currency type: `crypto` for EURC and USDC |
+| toCoin | string | Destination currency: `EURC` or `USDC` only |
+| toCoinType | string | Destination currency type: `crypto` for EURC and USDC |
 | fromAmount | string | Source amount (how much user pays) |
 | toAmount | string | Destination amount (how much user receives) |
 | createdAt | string | Order creation timestamp in **milliseconds** (13 digits) |
@@ -386,7 +386,7 @@ The webhook is triggered after authorization reaches `SUCCESS`, `REJECTED`, or `
   "payId": "01M45AUTHEXAMPLE00000000001",
   "status": "PAY_SUCCESS",
   "amount": "0",
-  "currency": "USDT",
+  "currency": "USDC",
   "currencyType": "crypto",
   "createTime": 1791178200,
   "paymentTime": 1791178300,
